@@ -1,0 +1,134 @@
+/* High-contrast styles for better readability */
+QMainWindow {
+    background: #ffffff; /* clean white background */
+    color: #111111; /* very dark text for contrast */
+    font-family: "Segoe UI", Tahoma, Arial;
+}
+
+QLabel {
+    color: #111111;
+}
+
+QLineEdit, QSpinBox, QComboBox, QDoubleSpinBox {
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #2b5276; /* stronger border */
+    padding: 6px;
+    border-radius: 4px;
+}
+
+QLineEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border: 1px solid #0b63ff; /* blue focus ring */
+    box-shadow: 0 0 6px rgba(11,99,255,0.15);
+}
+
+/* Ensure combo box display text and popup items are readable */
+QComboBox {
+    color: #111111; /* current text */
+    background: #ffffff;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 20px;
+    border-left: 1px solid #1f1f1f;
+}
+
+QComboBox QAbstractItemView {
+    background: #ffffff;
+    color: #111111;
+    selection-background-color: #ffeb3b;
+    selection-color: #000000;
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 6px 10px;
+}
+
+/* Draw a visible down-arrow using an embedded SVG so it shows on any theme */
+QComboBox::drop-down {
+    background: #333333; /* dark drop-down area so arrow contrasts */
+}
+
+QComboBox::down-arrow {
+    width: 14px;
+    height: 14px;
+    image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2214%22%20height=%2214%22%3E%3Cpath%20d=%22M3%205l4%204%204-4%22%20stroke=%22%23ffffff%22%20stroke-width=%222%22%20fill=%22none%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+QComboBox::down-arrow:on { /* pressed */
+    margin-top: 1px;
+}
+
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1565c0, stop:1 #0b63ff);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    border: 1px solid #0a4db0;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0b63ff, stop:1 #094bb0);
+}
+
+QPushButton#btnDelete {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #d32f2f, stop:1 #b71c1c);
+    border: 1px solid #8b0000;
+}
+
+QTableWidget {
+    background: #ffffff;
+    gridline-color: #cfe6ff;
+    color: #111111;
+}
+
+QTableWidget::item:selected {
+    background: #ffeb3b; /* bright yellow selection for high contrast */
+    color: #000000;
+}
+
+QHeaderView::section {
+    background: #0b63ff; /* dark blue header */
+    color: #ffffff;
+    padding: 6px;
+    border: 1px solid #0849b3;
+    font-weight: bold;
+}
+
+QTableWidget QTableCornerButton::section {
+    background: #0b63ff;
+}
+
+QStatusBar {
+    background: #f1f5fb;
+    color: #111111;
+    border-top: 1px solid #e1eefb;
+}
+
+/* alternate row colors for readability */
+QTableWidget::item:!selected:alternate { background: #fafcff; }
+QTableWidget::item:!selected { background: #ffffff; }
+
+/* Ensure message boxes and dialogs have readable text */
+QMessageBox, QDialog {
+    background: #ffffff;
+    color: #111111;
+}
+
+QMessageBox QLabel, QDialog QLabel {
+    color: #111111;
+}
+
+QMessageBox QPushButton, QDialog QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #1565c0, stop:1 #0b63ff);
+    color: #ffffff;
+    border: 1px solid #0a4db0;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+QMessageBox QPushButton:hover, QDialog QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #0b63ff, stop:1 #094bb0);
+}
